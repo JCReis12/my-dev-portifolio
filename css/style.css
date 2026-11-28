@@ -39,7 +39,7 @@ small{font-size:10px;letter-spacing:.06em}
 .scene{padding:16px 24px 24px;margin-bottom:16px;box-shadow:5px 5px 0 var(--sh)}.tbar{display:flex;justify-content:space-between;align-items:center;background:#2c2c2f;padding:4px 12px;font-size:11px;margin-bottom:16px;letter-spacing:.06em}.tbar.flat{background:none;padding:0 0 12px;border-bottom:3px solid #2c2c2f;font-size:12px;margin-bottom:16px}.tbar.dark{background:var(--in);border:0;padding:10px 12px;margin-bottom:0}
 .stage{background:#0c0c0e;border:1px solid #1d1d20;position:relative;height:420px;display:flex;align-items:flex-end;justify-content:center;padding:0 0 8px;overflow:hidden}.stage .av{height:280px}
 .av{image-rendering:pixelated;display:block}.mtag{position:absolute;background:#26262a;padding:3px 10px;font-size:10px;display:flex;gap:6px;align-items:center;letter-spacing:.05em}.t1{top:20px;left:24px}.t2{top:46px;left:24px}
-.term{position:absolute;top:26px;right:14px;width:128px;padding:6px;border:2px solid #2a3350;box-shadow:0 0 18px rgba(80,110,190,.35)}.term div{background:#0f1220;padding:4px 6px;font-size:10px;line-height:1.3;height:60px}.cur{display:inline-block;width:6px;height:6px;background:var(--lb)}
+.term{position:absolute;top:26px;right:14px;width:128px;padding:6px;border:2px solid #2a3350;box-shadow:0 0 18px rgba(80,110,190,.35)}.term div{background:#0f1220;padding:4px 6px;font-size:10px;line-height:1.3;height:60px;white-space:nowrap;overflow:hidden}.cur{display:inline-block;width:6px;height:6px;background:var(--lb);animation:blink .9s steps(1,end) infinite;vertical-align:middle}
 .bubble{position:absolute;top:90px;left:100px;background:#3a3220;color:var(--y);padding:5px 14px;font-size:11px;z-index:2;letter-spacing:.04em}.xp{position:absolute;right:12px;bottom:12px;background:#1a1a1c;color:var(--y);padding:3px 10px;font-size:10px;display:flex;gap:6px;align-items:center}
 .quad{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:20px}.quad span{background:var(--in);padding:10px 4px;display:grid;justify-items:center;gap:6px;font-size:10px;text-align:center;box-shadow:3px 3px 0 var(--sh)}.quad svg{width:16px;height:16px}
 .tp{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;font-size:11px;line-height:1.3}.tpl{display:flex;gap:6px}.tpl a{background:#2c2c2f;padding:6px 12px;font-size:11px}.tpl a:hover{background:var(--bl)}
@@ -88,4 +88,13 @@ small{font-size:10px;letter-spacing:.06em}
 .send{display:flex;justify-content:space-between;align-items:center}.send small{font-size:10px;letter-spacing:.06em}.info3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.info3 .panel{display:flex;align-items:center;gap:16px;padding:14px 16px;margin:0 0 24px;box-shadow:5px 5px 0 var(--sh)}.info3 small{display:block;font-size:10px;letter-spacing:.06em}.info3 b{font-weight:500;font-size:13px}
 .saved{display:flex;justify-content:space-between;font-size:10px;padding:16px;margin:0;background:#141416;letter-spacing:.05em}.saved span{display:flex;gap:6px;align-items:center}
 footer{padding:32px 48px 48px;background:#101012}.foot{max-width:1184px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:20px 24px}.foot div:first-child small{font-size:10px;letter-spacing:.04em;color:#bbb}.fr{display:flex;gap:6px;align-items:center}.foot .btn{height:30px}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* ===== Terminal & Code Animations ===== */
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+@keyframes blinkSoft{0%,100%{opacity:1}50%{opacity:.35}}
+.bar-y{animation:blink 1s steps(1,end) infinite}
+.cur-sm{display:inline-block;width:6px;height:10px;background:var(--lb);margin-left:3px;vertical-align:-1px;animation:blink .9s steps(1,end) infinite}
+.cap2 .lb::after{content:'';display:inline-block;width:5px;height:9px;background:var(--lb);margin-left:4px;animation:blink .9s steps(1,end) infinite}
+.console .inp:focus-within b{animation:blink .9s steps(1,end) infinite}
+.console .send .sq{animation:blink 1.2s steps(1,end) infinite}
+.pak,.pa{animation:blinkSoft 1.8s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
