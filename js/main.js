@@ -38,4 +38,48 @@ addEventListener('keydown',e=>{if(e.key==='Tab'&&!e.shiftKey&&document.activeEle
 /* Formulário → mailto (sem backend) */
 $('#form').onsubmit=e=>{e.preventDefault();const f=e.target;
  location.href=`mailto:dev@email.com?subject=${encodeURIComponent('Contato via portfólio: '+f.n.value)}&body=${encodeURIComponent(f.m.value+'\n\n'+f.n.value+' <'+f.e.value+'>')}`;$('#stby').textContent='TRANSMISSÃO ENVIADA — ABRINDO SEU EMAIL'};
+/* Animações de terminal / código (digitação em loop + cursor piscante contínuo) */
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+ (function termLoop(){
+  const el=$('.term>div');if(!el)return;
+  const lines=[['lb','SYS_OK'],['pc','AI_RUNNING'],['y','0 ERRORS']];
+  el.innerHTML='<span class="tlines"></span><u class="cur"></u>';
+  const out=$('.tlines',el);
+  let li=0,ci=0;
+  const render=()=>{
+   let h='';
+   for(let i=0;i<li;i++)h+=`&gt; <span class="${lines[i][0]}">${lines[i][1]}</span><br>`;
+   if(li<lines.length){
+    const [cls,txt]=lines[li];
+    h+=`&gt; <span class="${cls}">${txt.slice(0,ci)}</span><br>`;
+   }
+   out.innerHTML=h;
+  };
+  const step=()=>{
+   if(li<lines.length){
+    render();
+    if(ci<lines[li][1].length){ci++;setTimeout(step,75)}
+    else{li++;ci=0;setTimeout(step,260)}
+   }else{
+    render();
+    setTimeout(()=>{li=0;ci=0;out.innerHTML='';setTimeout(step,450)},2200);
+   }
+  };
+  step();
+ })();
+ (function consoleTitleLoop(){
+  const sp=$('.console .tbar .lb');if(!sp)return;
+  const dots=[...sp.querySelectorAll('.sq')].map(u=>u.outerHTML).join('');
+  const txt='CONSOLE://MESSENGER_V2.0.4.sh';
+  sp.innerHTML=`${dots} <span class="ctext"></span><u class="cur-sm"></u>`;
+  const out=$('.ctext',sp);
+  let i=0;
+  const tick=()=>{
+   out.textContent=txt.slice(0,i);
+   if(i<txt.length){i++;setTimeout(tick,70)}
+   else setTimeout(()=>{i=0;out.textContent='';setTimeout(tick,400)},2800);
+  };
+  tick();
+ })();
+}
 addEventListener('load',icons);
