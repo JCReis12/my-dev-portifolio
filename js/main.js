@@ -4,8 +4,9 @@ const icons=()=>window.lucide&&lucide.createIcons();
 const CH=["lb","pc","y","tx"];
 
 /* Atributos (barras animam ao entrar na tela) */
-$('#attrs').innerHTML=ATTRS.map(([n,v,d,fill,txt])=>{const f=Math.floor(v/10),part=v%10?'▒':'',seg='█'.repeat(f)+part+'░'.repeat(10-f-(part?1:0));
- return `<div class="at"><div class="r1"><span><u class="sq" style="background:${fill}"></u>${esc(n)}</span><b style="color:${txt}"><span class="sg">[${seg}]</span> ${v}%</b></div><div class="trk"><i data-w="${v}" style="background:${fill}"></i></div><p>${esc(d)}</p></div>`}).join('');
+$('#attrs').innerHTML=ATTRS.map(([n,v,d,fill,txt])=>{const f=Math.floor(v/10),part=v%10?1:0,emp=10-f-part;
+ const seg='<i class="s on"></i>'.repeat(f)+(part?'<i class="s md"></i>':'')+'<i class="s"></i>'.repeat(emp);
+ return `<div class="at"><div class="r1"><span><u class="sq" style="background:${fill}"></u>${esc(n)}</span><b style="color:${txt}"><span class="sg">[<span class="sgs">${seg}</span>]</span> ${v}%</b></div><div class="trk"><i data-w="${v}" style="background:${fill}"></i></div><p>${esc(d)}</p></div>`}).join('');
 new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){$$('i[data-w]',e.target).forEach(b=>b.style.width=b.dataset.w+'%');o.unobserve(e.target)}}),{threshold:.2}).observe($('#attrs'));
 
 /* Filtros reutilizáveis */
